@@ -1,5 +1,5 @@
 /*-
- * $Id: crc.c,v 1.10 2026-11-05 10:02:20+05:30 Cprogrammer Exp mbhangui $
+ * $Id: crc.c,v 1.11 2026-12-10 08:03:32+05:30 Cprogrammer Exp mbhangui $
  *
  * © 1993 Manvendra Bhangui
  * All intellectual property developed during the term of this agreement, including but not
@@ -95,14 +95,9 @@
 #include <getln.h>
 #include <error.h>
 #endif
-#ifdef CHECK_LICENSE
-#ifdef HAVE_DKIM
-#include "license.h"
-#endif
-#endif
 
 #ifndef	lint
-static char     sccsid[] = "$Id: crc.c,v 1.10 2026-11-05 10:02:20+05:30 Cprogrammer Exp mbhangui $";
+static char     sccsid[] = "$Id: crc.c,v 1.11 2026-12-10 08:03:32+05:30 Cprogrammer Exp mbhangui $";
 #endif
 
 #ifdef HAVE_QMAIL
@@ -656,7 +651,7 @@ line_crc(const char *path, unsigned long *lcount, int statflag,
 				nr--;
 			}
 			/*- trim leading wsp, \t */
-			for (ptr = crcline.s; *ptr == ' ' || *ptr == '\t'; ptr++, nr--);
+			for (ptr = crcline.s; nr && (*ptr == ' ' || *ptr == '\t'); ptr++, nr--);
 		} else
 			ptr = crcline.s;
 		if (!nr)
@@ -904,29 +899,12 @@ main(int argc, char **argv)
 	static char     ssoutbuf[BUFFER_OUTSIZE], ssinbuf[BUFFER_INSIZE];
 	substdio        ssin;
 
-#ifdef CHECK_LICENSE
-#ifdef HAVE_DKIM
-	char          **lic_argv;
-#endif
-#endif
-
 	setlocale(LC_ALL, "");
-#ifdef CHECK_LICENSE
-#ifdef HAVE_DKIM
-	if (!(lic_argv = makeargs("checklic -p "VIGILPREFIX"/etc/vigil.pub "VIGILPREFIX"/etc/vigil.lic")))
-		strerr_die2x(111, FATAL, "out of memory");
-	if (check_license(4, lic_argv))
-		strerr_die2x(100, FATAL, "invalid vigil license "VIGILPREFIX"/etc/vigil.lic: ");
-	free_makeargs(lic_argv);
-#else
-	strerr_die1x(100, "This program needs to be compiled with libdkim2");
-#endif
-#endif
 	if (argc == 1)
 		usage(argv[0], 0);
 	/*- process all arguments */
 	s = subfdout;
-	while ((c = getopt(argc, argv, "bde:f:i:lo:rRst:vwW:")) != opteof) {
+	while ((c = getopt(argc, argv, "bde:f:i:lo:rRst:vVwW:")) != opteof) {
 		switch (c)
 		{
 		case 'b':
@@ -963,6 +941,12 @@ main(int argc, char **argv)
 		case 'o':
 			opt_o = 1;
 			output_file = optarg;
+			break;
+		case 'V':
+			if (substdio_puts(subfdout, "$Revision: 1.11 $\n") == -1 ||
+					substdio_flush(subfdout) == -1)
+				strerr_die2sys(111, FATAL, "unable to write to stdout: ");
+			_exit(0);
 			break;
 		case 'v':
 			statflag = 1;
@@ -1056,6 +1040,9 @@ main(int argc, char **argv)
 #endif
 /*
  * $Log: crc.c,v $
+ * Revision 1.11  2026-12-10 08:03:32+05:30  Cprogrammer
+ * removed license code
+ *
  * Revision 1.10  2026-11-05 10:02:20+05:30  Cprogrammer
  * added multiple new options
  *
