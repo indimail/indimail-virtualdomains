@@ -26,7 +26,7 @@ jobs:
         fi
         if [ "${OS}" = "ubuntu-latest" ] ; then
           sudo apt-get install gcc g++ automake autoconf libtool libpam0g-dev \
-            libpcre3-dev libgdbm-dev libdb-dev libgcrypt20-dev libssl-dev libidn2-dev
+            libpcre2-dev libgdbm-dev libdb-dev libgcrypt20-dev libssl-dev libidn2-dev
         fi
       env:
         OS: ${{ matrix.host }}
