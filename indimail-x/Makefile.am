@@ -6,14 +6,14 @@ DEFS=@DEFS@ -Dlint -I. -I@prefix@/include/qmail -Ieps-1.2 -I@mysql_incdir@
 
 iauth_LTLIBRARIES = iauth.la
 iauth_la_SOURCES = iauth.c
-iauth_la_LIBADD = libindimail.la
+iauth_la_LIBADD = @LIB_QMAIL@ libindimail.la
 iauth_la_DEPENDENCIES = libindimail.la
 iauth_la_LDFLAGS = -L.libs -module -avoid-version -shared -rdynamic -no-undefined -nostartfiles $(LDFLAGS)
 iauthdir=@libdir@
 
 tcplookup_LTLIBRARIES = tcplookup.la
 tcplookup_la_SOURCES = mytcplookup.c
-tcplookup_la_LIBADD = libindimail.la
+tcplookup_la_LIBADD = @LIB_QMAIL@ libindimail.la
 tcplookup_la_DEPENDENCIES = libindimail.la mytcplookup.lo
 tcplookup_la_CFLAGS = -fPIC
 tcplookup_la_LDFLAGS = -L.libs -module -avoid-version -shared -rdynamic -no-undefined -nostartfiles $(LDFLAGS)
@@ -425,6 +425,7 @@ crc_LDADD = libindimail.la $(LIB_QMAIL)
 crc_DEPENDENCIES = libindimail.la
 
 crcdiff_SOURCES = crcdiff.c
+crcdiff_LDADD = @LIB_QMAIL@
 
 incrypt_SOURCES = incrypt.c
 incrypt_LDADD = libindimail.la @LIB_CRYPT@ $(LIB_QMAIL)

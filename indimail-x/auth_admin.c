@@ -1,7 +1,7 @@
 /*
  * $Log: auth_admin.c,v $
  * Revision 1.11  2025-07-24 08:19:12+05:30  Cprogrammer
- * conditional complition of ssl code
+ * conditional compilation of ssl code
  *
  * Revision 1.10  2023-08-22 19:11:30+05:30  Cprogrammer
  * use TLS_CIPHER_LIST for TLSv1.2 and below, TLS_CIPHER_SUITE for TLSv1.3 and above

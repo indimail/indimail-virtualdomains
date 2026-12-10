@@ -20,15 +20,12 @@
 [![bogofilter-wordlist FreeBSD CI](https://github.com/indimail/indimail-virtualdomains/actions/workflows/bogofilter-wordlist-freebsd.yml/badge.svg)](https://github.com/indimail/indimail-virtualdomains/actions/workflows/bogofilter-wordlist-freebsd.yml)
 [![indimail-utils Ubuntu, Mac OSX CI](https://github.com/indimail/indimail-virtualdomains/actions/workflows/indimail-utils-c-cpp.yml/badge.svg)](https://github.com/indimail/indimail-virtualdomains/actions/workflows/indimail-utils-c-cpp.yml)
 [![indimail-utils FreeBSD CI](https://github.com/indimail/indimail-virtualdomains/actions/workflows/indimail-utils-freebsd.yml/badge.svg)](https://github.com/indimail/indimail-virtualdomains/actions/workflows/indimail-utils-freebsd.yml)
-[![procmail Ubuntu, Mac OSX CI](https://github.com/indimail/indimail-virtualdomains/actions/workflows/procmail-c-cpp.yml/badge.svg)](https://github.com/indimail/indimail-virtualdomains/actions/workflows/procmail-c-cpp.yml)
-[![procmail FreeBSD CI](https://github.com/indimail/indimail-virtualdomains/actions/workflows/procmail-freebsd.yml/badge.svg)](https://github.com/indimail/indimail-virtualdomains/actions/workflows/procmail-freebsd.yml)
 [![logalert Ubuntu, Mac OSX CI](https://github.com/indimail/indimail-virtualdomains/actions/workflows/logalert-c-cpp.yml/badge.svg)](https://github.com/indimail/indimail-virtualdomains/actions/workflows/logalert-c-cpp.yml)
 [![logalert FreeBSD CI](https://github.com/indimail/indimail-virtualdomains/actions/workflows/logalert-freebsd.yml/badge.svg)](https://github.com/indimail/indimail-virtualdomains/actions/workflows/logalert-freebsd.yml)
 [![indium Ubuntu CI](https://github.com/indimail/indimail-virtualdomains/actions/workflows/indium-c-cpp.yml/badge.svg)](https://github.com/indimail/indimail-virtualdomains/actions/workflows/indium-c-cpp.yml)
 [![indium FreeBSD CI](https://github.com/indimail/indimail-virtualdomains/actions/workflows/indium-freebsd.yml/badge.svg)](https://github.com/indimail/indimail-virtualdomains/actions/workflows/indium-freebsd.yml)
 [![ircube Ubuntu, Mac OSX CI](https://github.com/indimail/indimail-virtualdomains/actions/workflows/ircube-ubuntu-osx.yml/badge.svg)](https://github.com/indimail/indimail-virtualdomains/actions/workflows/ircube-ubuntu-osx.yml)
 [![ircube FreeBSD CI](https://github.com/indimail/indimail-virtualdomains/actions/workflows/ircube-freebsd.yml/badge.svg)](https://github.com/indimail/indimail-virtualdomains/actions/workflows/ircube-freebsd.yml)
-
 [![libqmail Ubuntu, Mac OSX](https://github.com/indimail/libqmail/actions/workflows/libqmail-c-cpp.yml/badge.svg)](https://github.com/indimail/libqmail/actions/workflows/libqmail-c-cpp.yml)
 [![libqmail FreeBSD](https://github.com/indimail/libqmail/actions/workflows/libqmail-freebsd.yml/badge.svg)](https://github.com/indimail/libqmail/actions/workflows/libqmail-freebsd.yml)
 [![libdkim2 Ubuntu, Mac OSX CI](https://github.com/indimail/indimail-mta/actions/workflows/libdkim2-c-cpp.yml/badge.svg)](https://github.com/indimail/indimail-mta/actions/workflows/libdkim2-c-cpp.yml)
@@ -68,7 +65,7 @@ The steps below give instructions to build from source. If you need to deploy in
 
 You can also use docker / podman images to deploy indimail. Look at the chapter [Docker / Podman Repository](#docker--podman-repository) below on how to do that. The big advantage of using a docker / podman image is you can save your configuration with the `docker commit ..` or `podman commit` to checkpoint your entire build and deploy the exact configuration on multiple hosts.
 
-Doing a source build can be daunting for many. There are total of 18 sub-packages to be built, out of which 6 (libdkim2, libsrs2, ucspi-tcp, courier-imap, indimail-mta, indimail) are required, 6 (bogofilter, bogofilter-wordlist, fetchmail, nssd, pam-multi, iwebadmin) are recommended and remaining 6 are optional. On Linux, you can always use the pre-built binaries from the DNF / YUM / APT repositories given in the chapter [Binary Builds on OBS](#binary-builds-on-opensuse-build-service) towards the end of this document.
+Doing a source build can be daunting for many. There are total of 22 sub-packages to be built, out of which 7 (daemontools, libqmail, libsrs2, ucspi-tcp, courier-imap, indimail-mta, indimail) are required, 6 (bogofilter, bogofilter-wordlist, fetchmail, nssd, pam-multi, iwebadmin) are recommended and remaining 9 are optional. On Linux, you can always use the pre-built binaries from the DNF / YUM / APT repositories given in the chapter [Binary Builds on OBS](#binary-builds-on-opensuse-build-service) towards the end of this document.
 
 Doing a source build requires you to have all the development packages installed. Linux distributions are known to be crazy. You will have different package names for different distirbutions. e.g.
 
@@ -933,7 +930,6 @@ NOTE: binary package for FreeBSD and OSX is in my TODO list and I need help to f
 [![indimail-utils obs trigger](https://github.com/indimail/indimail-virtualdomains/actions/workflows/indimail-utils-obs.yml/badge.svg)](https://github.com/indimail/indimail-virtualdomains/actions/workflows/indimail-utils-obs.yml)
 [![iwebadmin obs trigger](https://github.com/indimail/indimail-virtualdomains/actions/workflows/iwebadmin-obs.yml/badge.svg)](https://github.com/indimail/indimail-virtualdomains/actions/workflows/iwebadmin-obs.yml)
 [![ircube obs trigger](https://github.com/indimail/indimail-virtualdomains/actions/workflows/ircube-obs.yml/badge.svg)](https://github.com/indimail/indimail-virtualdomains/actions/workflows/ircube-obs.yml)
-[![procmail obs trigger](https://github.com/indimail/indimail-virtualdomains/actions/workflows/procmail-obs.yml/badge.svg)](https://github.com/indimail/indimail-virtualdomains/actions/workflows/procmail-obs.yml)
 [![logalert obs trigger](https://github.com/indimail/indimail-virtualdomains/actions/workflows/logalert-obs.yml/badge.svg)](https://github.com/indimail/indimail-virtualdomains/actions/workflows/logalert-obs.yml)
 [![indium obs trigger](https://github.com/indimail/indimail-virtualdomains/actions/workflows/indium-obs.yml/badge.svg)](https://github.com/indimail/indimail-virtualdomains/actions/workflows/indium-obs.yml)
 
@@ -946,7 +942,6 @@ NOTE: binary package for FreeBSD and OSX is in my TODO list and I need help to f
 [![iwebadmin](https://build.opensuse.org/projects/home:mbhangui/packages/iwebadmin/badge.svg?type=percent)](https://build.opensuse.org/package/show/home:mbhangui/iwebadmin)
 [![ircube](https://build.opensuse.org/projects/home:mbhangui/packages/ircube/badge.svg?type=percent)](https://build.opensuse.org/package/show/home:mbhangui/ircube)
 [![logalert](https://build.opensuse.org/projects/home:mbhangui/packages/logalert/badge.svg?type=percent)](https://build.opensuse.org/package/show/home:mbhangui/logalert)
-[![procmail](https://build.opensuse.org/projects/home:mbhangui/packages/procmail/badge.svg?type=percent)](https://build.opensuse.org/package/show/home:mbhangui/procmail)
 [![indium](https://build.opensuse.org/projects/home:mbhangui/packages/indium/badge.svg?type=percent)](https://build.opensuse.org/package/show/home:mbhangui/indium)
 
 **[Build Status on](https://copr.fedorainfracloud.org/coprs/cprogrammer/indimail/monitor/) [copr](https://copr.fedorainfracloud.org/coprs/)**
@@ -988,9 +983,7 @@ Currently, the list of supported binary distributions for IndiMail is
     * Arch Linux
 
     * SUSE
-          o openSUSE_Leap_15.4
-          o openSUSE_Leap_15.5
-          o openSUSE_Leap_15.6
+          o openSUSE_Leap_16.0
           o openSUSE_Tumbleweed
           o SUSE Linux Enterprise 12
           o SUSE Linux Enterprise 12 SP1
@@ -1005,18 +998,16 @@ Currently, the list of supported binary distributions for IndiMail is
           o SUSE Linux Enterprise 15 SP4
           o SUSE Linux Enterprise 15 SP5
           o SUSE Linux Enterprise 15 SP6
+          o SUSE Linux Enterprise 15 SP7
 
     * Red Hat
-          o Fedora 39
-          o Fedora 40
+          o Fedora 43
+          o Fedora 44
           o Fedora Rawhide
-          o Red Hat Enterprise Linux 7
           o Red Hat Enterprise Linux 8 +
           o Red Hat Enterprise Linux 9 +
           o EPEL 8 +
           o EPEL 9 +
-          o Scientific Linux 7
-          o CentOS 7
           o CentOS 8
           o CentOS 8  Stream
           o CentOS 9  Stream
@@ -1033,16 +1024,14 @@ Currently, the list of supported binary distributions for IndiMail is
              only on copr (RHEL 8, RHEL9, EPEL9, EPEL9)
 
     * Debian
-          o Debian 10.0
           o Debian 11.0
           o Debian 12.0
+          o Debian 13.0
 
     * Ubuntu
-          o Ubuntu 18.04
-          o Ubuntu 20.04
           o Ubuntu 22.04
-          o Ubuntu 23.04
           o Ubuntu 24.04
+          o Ubuntu 26.04
 
     * Mageia
           o Mageia 8
