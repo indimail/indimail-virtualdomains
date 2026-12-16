@@ -29,7 +29,11 @@
 %global url                https://github.com/mbhangui/indimail-virtualdomains
 %global logdir             @logdir@
 %global servicedir         @servicedir@
-%global pam_confdir        @pam_confdir@
+%if 0%{?suse_version} >= 1600
+%global pam_confdir        %{_pam_vendordir}
+%else
+%global pam_confdir        /etc/pam.d
+%endif
 %global pam_moduledir      /%{_lib}/security
 %global mysqlPrefix        /usr
 %global mysqlSocket        /var/run/mysqld/mysqld.sock
@@ -295,13 +299,6 @@ find %{buildroot}%{mandir} -type f -exec gzip -q {} \;
 
 %attr(755,root,root)                    %{_libdir}/libnss_nssd.so.2.0.0
                                         %{_libdir}/libnss_nssd.so.2
-
-%clean
-%if %{undefined nodebug}
-%{__rm} -f %{_builddir}/debugfiles.list %{_builddir}/debuglinks.list \
-  %{_builddir}/debugsourcefiles.list %{_builddir}/debugsources.list \
-  %{_builddir}/elfbins.list
-%endif
 
 ### SCRIPTLET ###############################################################################
 %pretrans

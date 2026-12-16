@@ -76,7 +76,7 @@ Group: Productivity/Networking/Email/Servers
 Source1: https://downloads.sourceforge.net/indimail/courier-imap-%{courier_version}.tar.gz
 Source2: https://downloads.sourceforge.net/indimail/fetchmail-%{fetchmail_version}.tar.gz
 Source3: https://downloads.sourceforge.net/indimail/%{name}-rpmlintrc
-%if 0%{?suse_version} >= 1120
+%if %{defined suse_version} || %{defined sles_version}
 Source4: https://downloads.sourceforge.net/indimail/%{name}-permissions.easy
 Source5: https://downloads.sourceforge.net/indimail/%{name}-permissions.secure
 Source6: https://downloads.sourceforge.net/indimail/%{name}-permissions.paranoid
@@ -116,8 +116,9 @@ Requires(pre): shadow-utils
 Requires(postun): shadow-utils
 %endif
 
-%if 0%{?suse_version} >= 1120
-Requires: permissions
+%if %{defined suse_version} || %{defined sles_version}
+PreReq: permissions
+Requires: python3-base
 %endif
 ################################# OBS ###############################
 %if %build_on_obs == 1
@@ -250,6 +251,14 @@ do
     cd ..
   fi
 done
+
+%if 0%{?suse_version} >= 1600 || ( 0%{?sle_version} >= 150400 && 0%{?is_opensuse} )
+if [ -f %{buildroot}%{pythondir}/fetchmailconf.py ] ; then
+  %{__sed} -i '1s|^#!/usr/bin/env python.*|#!/usr/bin/python3|' %{buildroot}%{pythondir}/fetchmailconf.py
+  %py3_compile %{buildroot}%{pythondir}
+fi
+%endif
+
 %if ( ( %{defined fedora_version} && 0%{?fedora_version} <= 30 ) || ( %{defined fedora_ver} && 0%{?fedora_ver} <= 30 ) )
 echo "Removing pyc for fedora"
 %{__rm} -f %{buildroot}%{pythondir}/fetchmailconf.py
@@ -287,7 +296,7 @@ install -m 0644 %{name}-rpm.info %{buildroot}%{sysconfdir}/%{name}-rpm.info
 install -m 0644 %{name}-release %{buildroot}%{sysconfdir}/%{name}-release
 %{__rm} -f %{name}-rpm.info %{name}-release
 %{__rm} -f %{name}-rpm.info
-%if 0%{?suse_version} >= 1120
+%if %{defined suse_version} || %{defined sles_version}
 %{__mkdir_p} %{buildroot}%{_sysconfdir}/permissions.d/
 install -m 644 %{S:4} %{buildroot}%{_sysconfdir}/permissions.d/%{name}-permissions
 install -m 644 %{S:5} %{buildroot}%{_sysconfdir}/permissions.d/%{name}-permissions.secure
@@ -372,7 +381,7 @@ done
 %attr(600,root,root) %config(noreplace)           %{sysconfdir}/authmodulelist
 %attr(644,root,root) %config(noreplace)           %{sysconfdir}/quotawarnmsg.example
 
-%if 0%{?suse_version} >= 1120
+%if %{defined suse_version} || %{defined sles_version}
 %attr(644,root,root) %config(noreplace) %{_sysconfdir}/permissions.d/%{name}-permissions
 %attr(644,root,root) %config(noreplace) %{_sysconfdir}/permissions.d/%{name}-permissions.secure
 %endif
@@ -400,7 +409,7 @@ done
 %endif
 
 # setuid binary
-%if 0%{?suse_version} >= 1120
+%if %{defined suse_version} || %{defined sles_version}
 %verify (not user group mode caps) %attr(4755, root, root) %{libexecdir}/imapmodules/authshadow
 %verify (not user group mode caps) %attr(4755, root, root) %{libexecdir}/imapmodules/authpam
 %else
@@ -525,16 +534,9 @@ done
 %{_libdir}/libcourier-unicode.so.7
 %{_libdir}/libcourier-unicode.so.7.0.0
 
-%clean
-%if %{undefined nodebug}
-%{__rm} -f %{_builddir}/debugfiles.list %{_builddir}/debuglinks.list \
-  %{_builddir}/debugsourcefiles.list %{_builddir}/debugsources.list \
-  %{_builddir}/elfbins.list
-%endif
-
 ### SCRIPTLET ###############################################################################
 %verifyscript
-%if 0%{?suse_version} >= 1120
+%if %{defined suse_version} || %{defined sles_version}
 %verify_permissions -e %{libexecdir}/imapmodules/authshadow
 %verify_permissions -e %{libexecdir}/imapmodules/authpam
 %endif
@@ -616,7 +618,7 @@ if [ $argv1 -eq 2 ] ; then # upgrade
   exit 0
 fi
 
-%if 0%{?suse_version} >= 1120
+%if %{defined suse_version} || %{defined sles_version}
 %if 0%{?set_permissions:1} > 0
   %set_permissions %{libexecdir}/imapmodules/authshadow
   %set_permissions %{libexecdir}/imapmodules/authpam

@@ -52,7 +52,7 @@ Group: Productivity/Networking/Email/Servers
 %endif
 Source0: http://downloads.sourceforge.net/indimail/%{name}-%{version}.tar.gz
 Source1: http://downloads.sourceforge.net/indimail/%{name}-rpmlintrc
-%if 0%{?suse_version} >= 1120
+%if %{defined suse_version} || %{defined sles_version}
 Source2: http://downloads.sourceforge.net/indimail/%{name}-permissions.easy
 Source3: http://downloads.sourceforge.net/indimail/%{name}-permissions.secure
 Source4: http://downloads.sourceforge.net/indimail/%{name}-permissions.paranoid
@@ -84,8 +84,8 @@ BuildRequires: db4-devel
 BuildRequires: chrpath
 %endif
 
-%if 0%{?suse_version} >= 1120
-Requires: permissions
+%if %{defined suse_version} || %{defined sles_version}
+PreReq: permissions
 %endif
 
 ################################# OBS ###############################
@@ -175,7 +175,7 @@ HOME='.';export HOME
 %endif
 
 %{__mkdir_p} %{buildroot}%{sysconfdir}
-%if 0%{?suse_version} >= 1120
+%if %{defined suse_version} || %{defined sles_version}
 %{__mkdir_p} %{buildroot}%{_sysconfdir}/permissions.d/
 install -m 644 %{S:2} %{buildroot}%{_sysconfdir}/permissions.d/%{name}-permissions
 install -m 644 %{S:3} %{buildroot}%{_sysconfdir}/permissions.d/%{name}-permissions.secure
@@ -218,16 +218,16 @@ $TOUCH %{buildroot}%{sysconfdir}/bogofilter.cf
 %attr(644,root,root)                              %{sysconfdir}/%{name}-release
 %attr(644,root,root)                              %{sysconfdir}/%{name}-rpm.info
 %attr(644,root,root) %config(noreplace)           %{sysconfdir}/bogofilter.perms
-%ghost %config(noreplace,missingok)               %{sysconfdir}/bogofilter.cf
+%ghost %attr(0644,root,root) %config(noreplace,missingok) %{sysconfdir}/bogofilter.cf
 %attr(644,root,root)                              %{sysconfdir}/bogofilter.cf.example
 
-%if 0%{?suse_version} >= 1120
+%if %{defined suse_version} || %{defined sles_version}
 %attr(644,root,root) %config(noreplace)           %{_sysconfdir}/permissions.d/%{name}-permissions
 %attr(644,root,root) %config(noreplace)           %{_sysconfdir}/permissions.d/%{name}-permissions.secure
 %endif
 # bogofilter
 # setuid binary
-%if 0%{?suse_version} >= 1120
+%if %{defined suse_version} || %{defined sles_version}
 %verify (not user group mode caps) %attr(6511, root, indimail)  %{_prefix}/bin/bogofilter
 %else
 %attr(6511,root,indimail)               %{_prefix}/bin/bogofilter
@@ -252,17 +252,10 @@ $TOUCH %{buildroot}%{sysconfdir}/bogofilter.cf
 %attr(644,root,root)                    %{shareddir}/doc/AUTHORS.bogofilter
 %attr(644,root,root)                    %{shareddir}/doc/HOWTO.bogofilter
 
-%clean
-%if %{undefined nodebug}
-%{__rm} -f %{_builddir}/debugfiles.list %{_builddir}/debuglinks.list \
-  %{_builddir}/debugsourcefiles.list %{_builddir}/debugsources.list \
-  %{_builddir}/elfbins.list
-%endif
-
 ### SCRIPTLET ###############################################################################
 %verifyscript
 
-%if 0%{?suse_version} >= 1120
+%if %{defined suse_version} || %{defined sles_version}
 %verify_permissions -e %{_prefix}/bin/bogofilter
 %endif
 
@@ -295,7 +288,7 @@ else
   logfifo="/tmp/logfifo"
 fi
 
-%if 0%{?suse_version} >= 1120
+%if %{defined suse_version} || %{defined sles_version}
 %if 0%{?set_permissions:1} > 0
   %set_permissions %{_prefix}/bin/bogofilter
 %else

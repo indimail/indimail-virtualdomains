@@ -1,6 +1,17 @@
 addFilter(".* non-standard-gid")
-addFilter("W: permissions-file-setuid-bit")
-addFilter("W: permissions-directory-setuid-bit .* is packaged with setuid/setgid bits .*")
+addFilter(".* permissions-file-setuid-bit .*")
+addFilter(".* permissions-directory-setuid-bit .*")
+addFilter(".* permissions-file-unauthorized /etc/permissions.d/indimail-spamfilter.*")
+addFilter(".* non-conffile-in-etc @sysconfdir@/.*")
+
+# rpmlint 2.x (openSUSE Leap 16.2 / Tumbleweed)
+setBadness('permissions-file-unauthorized', 0)
+
+# rpmlint 1.x (SLES / older Leap)
 setBadness('permissions-unauthorized-file', 0)
+
+# Common across both rpmlint 1.x and 2.x
 setBadness('permissions-file-setuid-bit', 0)
+setBadness('permissions-directory-setuid-bit', 0)
 setBadness('non-position-independent-executable', 0)
+
