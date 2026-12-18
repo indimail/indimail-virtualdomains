@@ -7521,6 +7521,8 @@ Currently, the list of supported distributions for IndiMail is
 
     * SUSE
           o openSUSE_Leap_16.0
+          o openSUSE_Leap_16.1
+          o openSUSE_Leap_16.2
           o openSUSE_Tumbleweed
           o SUSE Linux Enterprise 12
           o SUSE Linux Enterprise 12 SP1
@@ -7538,15 +7540,16 @@ Currently, the list of supported distributions for IndiMail is
           o SUSE Linux Enterprise 15 SP7
 
     * Red Hat
+          o Fedora 45
           o Fedora 44
-          o Fedora 43
           o Fedora Rawhide
           o Red Hat Enterprise Linux 7
           o Red Hat Enterprise Linux 8 +
           o Red Hat Enterprise Linux 9 +
+          o Red Hat Enterprise Linux 10 +
           o EPEL 8 +
           o EPEL 9 +
-          o Scientific Linux 7
+          o EPEL 10 +
           o CentOS 7
           o CentOS 8
           o CentOS 8  Stream
@@ -7558,13 +7561,13 @@ Currently, the list of supported distributions for IndiMail is
           o OracleLinux 9
           o AlmaLinux 8
           o AlmaLinux 9
+          o AlmaLinux 10
           o AmazonLinux 2023
 
           +: Some of the above Red Hat flavoured distributions are available
-             only on copr (RHEL 8, RHEL9, EPEL9, EPEL9)
+             only on copr (RHEL 8, RHEL9, RHEL10, EPEL9, EPEL10)
 
     * Debian
-          o Debian 11.0
           o Debian 12.0
           o Debian 13.0
 
@@ -7576,6 +7579,7 @@ Currently, the list of supported distributions for IndiMail is
     * Mageia
           o Mageia 8
           o Mageia 9
+          o Mageia 10
 ```
 
 ## Installing packages from the repository
